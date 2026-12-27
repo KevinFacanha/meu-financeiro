@@ -1,0 +1,238 @@
+/* O rodapé fica fora da rolagem e não encobre o último item. */
+.app-shell {
+  @apply flex flex-col h-dvh;
+  padding-top: env(safe-area-inset-top);
+}
+.app-scroll { @apply flex-1 min-h-0 overflow-y-auto overscroll-contain; scrollbar-width: thin; container-type: inline-size }
+.wrap {
+  width: min(100%, 41.25rem);
+  margin-inline: auto;
+  padding-inline: var(--safe-left) var(--safe-right);
+}
+main.wrap { @apply pb-8 }
+.app-header {
+  @apply grid items-center gap-x-2 py-3;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.app-header > p { @apply col-span-full text-sm mt-2 }
+.identity { @apply text-caption text-muted-foreground; margin-left: 2.6875rem }
+.sign-out {
+  @apply flex items-center justify-center gap-2 rounded-full border text-sm font-semibold;
+  background: #392b25;
+  color: #ffaf83;
+  border-color: #ff8a563b;
+  width: var(--touch);
+}
+.sign-out span { display: none }
+.app-footer { @apply border-t shrink-0; padding-bottom: env(safe-area-inset-bottom) }
+.dock {
+  @apply flex justify-center bg-card py-1.5;
+  padding-inline: var(--safe-left) var(--safe-right);
+}
+.dock a {
+  @apply flex flex-1 flex-col items-center justify-center text-muted-foreground text-caption;
+  gap: .1875rem;
+  min-height: 3.375rem;
+  max-width: 9.5rem;
+  font-weight: 550;
+}
+.dock [aria-current] { color: var(--highlight) }
+.dock [aria-current] svg { stroke-width: 2.4 }
+.week, .section-title { @apply flex items-center justify-between gap-2 }
+.week { max-width: 23.625rem; margin: .375rem auto .75rem }
+.week .icon { background: #ffffff09 }
+.week-range {
+  @apply flex items-center justify-center text-control gap-1.5 min-w-0;
+  line-height: 1.25;
+  font-weight: 550;
+}
+.week-range svg { color: var(--highlight) }
+.week-sheet {
+  @apply mx-auto mt-auto bg-popover text-popover-foreground overflow-y-auto overscroll-contain;
+  width: min(100%, 27.5rem);
+  max-width: 100%;
+  max-height: calc(95dvh - env(safe-area-inset-top));
+  border-radius: 1.625rem 1.625rem 0 0;
+}
+.week-sheet::backdrop { background: #0908079e }
+.week-sheet form {
+  @apply grid gap-4 text-control font-medium;
+  padding: 1rem var(--safe-right) calc(1rem + env(safe-area-inset-bottom)) var(--safe-left);
+}
+.week-sheet form > * { min-width: 0 }
+@media (min-width: 37.5rem) {
+  .week-sheet { margin: auto; border-radius: 1.625rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .week-sheet[open][data-pointer] {
+    transition: transform var(--enter) var(--curve);
+    @starting-style { transform: translateY(2rem) }
+  }
+}
+
+.statement {
+  @apply relative isolate overflow-hidden bg-statement;
+  padding: 1.375rem;
+  border: 1px solid #ffffff12;
+  border-radius: var(--radius-statement);
+}
+.statement h1 { @apply text-control text-muted-foreground; font-weight: 450; letter-spacing: -.012em }
+.balance {
+  @apply text-balance font-semibold tabular-nums mt-1;
+  letter-spacing: -.055em;
+  line-height: 1.2;
+}
+.balance:has(.long-value) { font-size: clamp(1.25rem, 6.25vw, 2.125rem) }
+.fraction { opacity: .7 }
+.statement:has(.long-value) .engraving { opacity: .2 }
+.income { --direction: var(--income) }
+.expense { --direction: var(--expense) }
+.totals, .entry-actions { @apply grid grid-cols-2 }
+.totals { @apply border-t; padding-top: .875rem; margin-top: 1.125rem }
+.totals .income { @apply pr-2 }
+.totals .expense { @apply pl-4 border-l }
+.totals dt { @apply flex items-center gap-1 text-sm text-muted-foreground }
+.totals svg { color: var(--direction); stroke-width: 2.4 }
+.totals dd {
+  @apply font-semibold tabular-nums mt-0.5;
+  font-size: clamp(1rem, 4.7vw, 1.25rem);
+  letter-spacing: -.03em;
+  color: var(--direction);
+}
+.totals:has(.wide-amount) { grid-template-columns: 1fr; gap: .75rem }
+.totals:has(.wide-amount) .expense { border: 0; padding: 0 }
+.entry-actions { @apply gap-2.5; margin-block: .875rem 1.25rem }
+.entry-actions button + button { @apply bg-secondary text-secondary-foreground }
+.entry-actions button:disabled { opacity: .86 }
+.entry-actions button svg { width: 1.3125rem; height: 1.3125rem; stroke-width: 2.25 }
+.entry-actions p { @apply col-span-full flex items-center justify-center gap-1.5 text-caption text-muted-foreground }
+
+.accounts, .sub-panel { @apply bg-card; border-radius: var(--radius-panel) }
+.bill-summary { @apply flex items-center gap-3 p-4; border-radius: inherit }
+.bill-summary strong { letter-spacing: -.025em }
+.bill-ring { @apply relative grid place-items-center w-touch h-touch shrink-0 }
+.bill-ring svg:first-child {
+  @apply absolute inset-0;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: var(--secondary);
+  stroke-width: 4;
+}
+.bill-ring circle + circle { stroke: var(--primary); stroke-linecap: round }
+.bill-counts { @apply flex flex-wrap gap-x-3 gap-y-1 mt-1 text-sm text-muted-foreground }
+.bill-counts span { @apply flex gap-1 items-center }
+.bill-counts svg { @apply text-income }
+.bill-counts span + span svg { @apply text-highlight }
+.desktop-bills { display: none }
+.dashboard .movements { @apply min-w-0; margin-top: .875rem }
+.day-group :is(h2, h3) { @apply font-medium text-sm text-muted-foreground pt-3 pb-1; letter-spacing: inherit }
+.day-group + .day-group { @apply mt-2 }
+.finance-row {
+  @apply flex items-center flex-wrap gap-x-3 gap-y-1 py-3 min-h-16 text-control;
+  font-weight: 550;
+  line-height: 1.3;
+}
+.finance-row + .finance-row { @apply border-t }
+.finance-row > span:not(.category-icon) { flex: 1 1 6rem; min-width: 0 }
+.finance-row small { @apply block text-caption font-normal text-muted-foreground mt-1 }
+.finance-row b { @apply ml-auto text-right tabular-nums; letter-spacing: -.028em; color: var(--direction, var(--foreground)) }
+.category-icon {
+  @apply grid place-items-center shrink-0;
+  width: 2.5625rem;
+  height: 2.5625rem;
+  border-radius: .875rem;
+  color: var(--direction);
+  background: color-mix(in srgb, var(--direction) 12%, var(--card));
+}
+.category-icon svg { @apply size-5 }
+.income .category-icon { background: #20362f }
+.expense .category-icon[data-category="Mercado"] { color: #ffac7b; background: #3b2b23 }
+.expense .category-icon[data-category="Café"] { color: #eac395; background: #35302a }
+.expense .category-icon[data-category="Transporte"] { color: #a7bcff; background: #262d42 }
+.expense .category-icon[data-category="Internet"] { color: #ceb5ff; background: #332942 }
+.expense .category-icon[data-category="Saúde"] { color: #ffa7a0; background: #41282b }
+.list-state { @apply grid justify-items-center gap-3 text-center py-8 px-2 text-sm text-muted-foreground }
+.list-state > svg { @apply size-7 }
+.list-state p { max-width: 30ch }
+.detail-page { @apply mt-3 }
+.detail-page h1 { @apply text-2xl }
+.sub-panel { @apply p-5 }
+.sub-panel .entry-actions { margin-top: 0 }
+.filters { @apply flex flex-wrap gap-2 mb-2 }
+.filters button { @apply bg-secondary text-sm font-medium rounded-full px-4 }
+.filters [aria-pressed=true] { @apply bg-foreground text-card }
+
+@media (min-width: 56.25rem) {
+  .app-header, .dashboard { width: min(100%, 70rem) }
+  .app-header { min-height: 5.25rem }
+  .app-header .brand { font-size: 1.3125rem }
+  .sign-out { width: auto; padding-inline: 1rem }
+  .sign-out span { display: inline }
+  .dashboard {
+    @apply grid items-start mt-6;
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
+    gap: clamp(1.75rem, 5vw, 4rem);
+  }
+  .dashboard .week { margin-block: 0 1.125rem; max-width: none }
+  .statement, .sub-panel { @apply p-7 }
+  .statement .totals { padding-top: 1.375rem; margin-top: 1.625rem }
+  .dashboard .entry-actions { margin: 1.125rem 0 1.5rem }
+  .dashboard .movements { @apply bg-card mt-0; border-radius: 1.5rem; padding: 1.25rem 1.875rem }
+  .dashboard .section-title h2 { font-size: 1.4375rem }
+  .dashboard .day-group h3 { padding-block: 1.125rem .375rem }
+  .finance-row { @apply text-base }
+  .finance-row small { @apply text-sm }
+  .accounts { @apply px-6 py-1 }
+  .bill-summary { @apply px-0 }
+  .desktop-bills { @apply block border-t }
+  .detail-page .week { margin-block: .75rem 1.375rem }
+  .dock {
+    @apply border rounded-full p-1.5;
+    margin: .625rem auto;
+    width: 24.75rem;
+    box-shadow: var(--shadow-dock);
+  }
+  .dock a { @apply flex-row gap-2 text-control rounded-full; min-height: 2.875rem }
+  .dock [aria-current] { background: var(--secondary) }
+}
+
+@media (max-height: 31.25rem) {
+  .dock a { @apply flex-row gap-2; min-height: var(--touch) }
+  .app-header { @apply py-1 }
+}
+@media (max-width: 23.125rem) {
+  .identity { margin-left: 0 }
+  .statement, .sub-panel { padding: 1rem .875rem }
+  .bill-summary { @apply p-3 gap-2 }
+  .bill-counts { @apply text-caption gap-x-1.5 }
+  .entry-actions button, .week-range { @apply text-sm gap-1 px-1 }
+  .filters button { @apply flex-1 px-2 }
+}
+
+/* Uma fonte ampliada também reduz a largura disponível em rem. */
+@container (width < 19rem) {
+  .app-header { grid-template-columns: 1fr; gap: .25rem }
+  .app-header > div + div { justify-content: end }
+  .identity { margin-left: 0 }
+  .week { flex-wrap: wrap }
+  .week-range { width: 100%; order: -1 }
+  .statement .engraving { opacity: .18 }
+  .entry-actions, .totals { grid-template-columns: 1fr; gap: .75rem }
+  .totals .expense { border: 0; padding: 0 }
+  .bill-summary, .section-title { flex-wrap: wrap }
+  .bill-ring { display: none }
+  .statement, .sub-panel { padding: .625rem }
+}
+.editor-fields:not([hidden]), .ledger-search { display: grid; gap: .85rem; min-width: 0 }
+.ledger-search { margin-block: .75rem 1rem }
+.week-sheet small { color: var(--muted-foreground) }
+.bill-row em { font-style: normal; font-weight: 600 }
+.bill-actions { @apply flex flex-wrap justify-end items-center w-full gap-x-4 gap-y-1 }
+.bill-operation { @apply bg-secondary rounded-xl px-4 text-sm font-semibold }
+.bill-checkbox { @apply flex items-center gap-3 min-h-touch }
+.bill-checkbox input { accent-color: var(--primary); width: 1.2rem; height: 1.2rem }
+.week-sheet .field:disabled { opacity: .75 }
+.bill-counts span:nth-child(3) svg { color: var(--destructive) }
+@media (min-width: 37.5rem) {
+  .ledger-search { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}

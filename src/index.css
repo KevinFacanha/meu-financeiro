@@ -1,0 +1,185 @@
+@import "tailwindcss" source("./");
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./finance.css" layer(components);
+
+:root {
+  color-scheme: dark;
+  --background: #151516;
+  --foreground: #f8f7f5;
+  --card: #212123;
+  --statement: #262527;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #ff783d;
+  --primary-foreground: #21160f;
+  --secondary: #303033;
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: #b0afb4;
+  --accent: var(--secondary);
+  --highlight: #ff925e;
+  --accent-foreground: var(--highlight);
+  --income: #65d9a7;
+  --expense: #ff9188;
+  --destructive: var(--expense);
+  --border: #ffffff18;
+  --input: #828288;
+  --ring: var(--highlight);
+  --radius: .75rem;
+  --radius-action: .9375rem;
+  --radius-panel: 1.25rem;
+  --radius-statement: 1.4375rem;
+  --shadow-dock: 0 8px 28px #0002;
+  --gutter: clamp(1rem, 5vw, 1.625rem);
+  --safe-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  --safe-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  --touch: 2.75rem;
+  --press: 130ms;
+  --enter: 220ms;
+  --curve: cubic-bezier(.23, 1, .32, 1);
+  --pressed: .97;
+  --hover: .88;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --text-control: .9375rem;
+  --text-caption: .8125rem;
+  --text-balance: clamp(2.125rem, 10vw, 2.875rem);
+  --color-highlight: var(--highlight);
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+  --color-statement: var(--statement);
+  --spacing-touch: var(--touch);
+  --ease-out: var(--curve);
+}
+
+@layer base {
+  * { @apply border-border }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    line-height: 1.4;
+    letter-spacing: -.015em;
+    overflow-wrap: anywhere;
+  }
+  h1, h2 { @apply text-xl; font-weight: 650; letter-spacing: -.038em; line-height: 1.25 }
+  strong, b { font-weight: 600 }
+  svg { flex: none }
+  .lucide { stroke-width: 1.85 }
+  input, select, textarea { font-size: max(16px, 1rem) }
+  button, a {
+    @apply min-h-touch select-none touch-manipulation cursor-pointer;
+    -webkit-touch-callout: none;
+    transition: transform var(--press) var(--curve), opacity var(--press) var(--curve);
+  }
+  button:disabled { cursor: not-allowed }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; transition: none }
+  @media (hover: hover) and (pointer: fine) {
+    :is(button:enabled, a):hover { opacity: var(--hover) }
+  }
+  :is(button:enabled, a):active:not(:focus-visible) { transform: scale(var(--pressed)); opacity: .82 }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --pressed: 1; --press: 0ms; --enter: 0ms }
+}
+@media (max-width: 23.125rem) {
+  :root { --gutter: .875rem }
+}
+
+@layer components {
+  .brand {
+    @apply flex items-center gap-2;
+    font-size: 1.1875rem;
+    font-weight: 650;
+    letter-spacing: -.05em;
+  }
+  .engraving {
+    position: absolute;
+    right: 0;
+    top: -7%;
+    width: 50%;
+    height: 72%;
+    pointer-events: none;
+    fill: none;
+    stroke: #ff793b;
+    stroke-width: 1.1;
+    z-index: -1;
+  }
+  .field {
+    @apply block min-w-0 mt-1.5 w-full rounded-lg bg-secondary border border-input px-3 py-3 font-normal aria-invalid:border-destructive;
+    min-height: 3.125rem;
+    scroll-margin-block: 1.5rem;
+  }
+  .primary-action, .icon, .auth-link, .text-action {
+    @apply flex items-center justify-center min-w-0;
+  }
+  .primary-action {
+    @apply bg-primary text-primary-foreground text-control gap-1.5 p-2;
+    min-height: 3.125rem;
+    border-radius: var(--radius-action);
+    font-weight: 650;
+  }
+  .icon { @apply w-touch shrink-0 rounded-full }
+  .icon svg { width: 1.3125rem; height: 1.3125rem }
+  .text-action, .auth-link { @apply text-sm font-semibold text-highlight gap-0.5 }
+  .auth-layout {
+    @apply grid place-items-center min-h-dvh;
+    container-type: inline-size;
+    padding: max(1.5rem, env(safe-area-inset-top)) var(--safe-right)
+      max(1.5rem, env(safe-area-inset-bottom)) var(--safe-left);
+  }
+  .auth-card {
+    @apply w-full min-w-0 max-w-sm bg-statement relative isolate overflow-hidden;
+    border-radius: var(--radius-statement);
+  }
+  .auth-brand .engraving { width: 42%; height: 7rem; top: -.75rem }
+  .auth-brand .brand { width: fit-content }
+  .auth-card .primary-action:disabled { opacity: .78; cursor: wait }
+  .auth-link { @apply underline underline-offset-4 }
+  @media (max-width: 23.125rem) {
+    .brand { font-size: 1.0625rem; gap: .375rem }
+    .auth-brand .engraving { width: 32%; height: 5.5rem }
+  }
+  @container (width < 17rem) {
+    .auth-brand .engraving { opacity: .18 }
+  }
+}
+
+@layer utilities {
+  @container (width < 21rem) {
+    .auth-card [data-slot=card-content] { padding-inline: 1rem }
+  }
+  @container (width < 17rem) {
+    .auth-card [data-slot=card-content] { padding-inline: .625rem }
+    .auth-brand .brand { flex-wrap: wrap }
+  }
+}

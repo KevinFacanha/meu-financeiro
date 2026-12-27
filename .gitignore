@@ -1,0 +1,32 @@
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+*.tsbuildinfo
+*.log
+
+# Apenas o modelo vazio pode ser versionado.
+.env
+.env.*
+!.env.example
+.envrc
+*.local
+.vercel/
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Ferramentas locais e resultados de inspeção.
+.agents/
+.codex/
+.aws/
+skills-lock.json
+supabase/.temp/
+supabase/.branches/
+test-results/
+playwright-report/
+*.har
+*.trace

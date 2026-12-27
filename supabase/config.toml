@@ -1,0 +1,51 @@
+# Ambiente exclusivo do Meu Financeiro. Não reutilizar IDs ou portas de outros projetos.
+project_id = "meu_financeiro_01a"
+
+[api]
+enabled = true
+port = 57321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 57322
+shadow_port = 57320
+major_version = 17
+
+[db.pooler]
+enabled = false
+port = 57329
+
+[db.migrations]
+enabled = true
+
+[db.seed]
+enabled = false
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:5173"
+additional_redirect_urls = ["http://127.0.0.1:5173/redefinir-senha", "http://localhost:5173/redefinir-senha"]
+
+[studio]
+enabled = false
+port = 57323
+
+[local_smtp]
+enabled = true
+port = 57324
+
+[realtime]
+enabled = false
+
+[storage]
+enabled = false
+
+[analytics]
+enabled = false
+port = 57327
+
+[edge_runtime]
+enabled = false
+inspector_port = 57328
